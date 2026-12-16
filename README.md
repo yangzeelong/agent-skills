@@ -1,0 +1,17 @@
+# Agent Skills
+
+通用 Agent Skills 集合仓库，用于跨项目复用可移植的 Agent 工作规范。
+
+## Skills
+
+| Skill | 用途 |
+| --- | --- |
+| [multi-agent-software-development](./multi-agent-software-development/) | 多 Agent 软件工程协作：需求、设计、开发、测试、评审、文档维护与交付 |
+
+## 使用
+
+将对应 Skill 目录导入支持 Agent Skills 格式的工具，或将其中的 `SKILL.md` 作为 Agent 指令参考。
+
+## 规范来源
+
+多 Agent 协同开发规范的长期维护版本见 [Notion 页面](https://app.notion.com/p/4384b01706068180baaff05bd7bed342)。

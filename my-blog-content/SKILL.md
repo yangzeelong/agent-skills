@@ -1,6 +1,6 @@
 ---
 name: my-blog-content
-description: Use when creating, reading, updating, or deleting posts in a Jekyll blog, especially the yangzeelong/my-blog site, or when asked to write, publish, edit, or remove an article there. Covers post file naming, front matter schema, category whitelist, validation, and deployment confirmation.
+description: Use when creating, reading, updating, or deleting posts in the yangzeelong/my-blog Jekyll blog, or when asked to write, publish, edit, or remove an article there. Covers post file naming, front matter schema, category whitelist, validation, and deployment confirmation.
 ---
 
 # my-blog 内容操作
@@ -198,7 +198,7 @@ gh run list --workflow pages.yml --limit 1
 1. **实例配置表**：替换仓库、站点、本地路径、内容目录。
 2. **分类白名单**：读目标仓库的 `_data/topics.yml`（或等价文件），替换表格内容。若目标博客没有分类白名单，删掉这条校验规则。
 3. **front matter 字段**：读目标仓库的 `admin/config.yml` 或现有文章，确认字段名和必填性。不同博客可能用 `category` 而非 `categories`，或用 `permalink` 自定义 URL。
-4. **校验脚本**：把 `tools/validate-posts.rb` 复制过去，改 `POSTS_DIR`、`TOPICS_FILE`、`FILENAME_RE`、`DATE_RE` 四个常量。脚本只用 Ruby 标准库，无需装 gem。
+4. **校验脚本**：把 `tools/validate-posts.rb` 复制过去，改 `POSTS_DIR`、`TOPICS_FILE`、`FILENAME_RE`、`DATE_RE` 四个常量，以及 `REQUIRED`（必填字段列表）和 layout 校验里的 `"post"` 字面量。脚本只用 Ruby 标准库，无需装 gem。
 5. **校验 workflow**：复制 `.github/workflows/validate-posts.yml`，确认 `paths` 过滤和 Ruby 版本。
 6. **删除策略**：确认目标博客是否支持 `published: false`。Jekyll 原生支持；其他生成器需核实。
 

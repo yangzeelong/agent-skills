@@ -26,7 +26,6 @@ description: Use when creating, reading, updating, or deleting posts in the yang
 |---|---|
 | 仓库 | `yangzeelong/my-blog` |
 | 站点 | https://yangzeelong.github.io/my-blog/ |
-| 本地 clone 路径 | `c:\Users\yangy\Desktop\yzl\my-blog` |
 | 生成器 | Jekyll |
 | 部署 | GitHub Pages，push 到 `main` 触发 |
 | 内容目录 | `_posts/` |
@@ -35,6 +34,8 @@ description: Use when creating, reading, updating, or deleting posts in the yang
 | 校验 workflow | `.github/workflows/validate-posts.yml` |
 | 部署 workflow | `.github/workflows/pages.yml` |
 | 内容管理 UI | Decap CMS（`/admin/`），给人用，agent 不用 |
+
+本地 clone 路径因机器而异，不写死。agent 应在博客仓库根目录操作；若当前工作目录不是仓库根目录，先向用户确认路径。
 
 ## 核心认知
 
@@ -138,7 +139,7 @@ ruby tools/validate-posts.rb
 Windows 未安装 Ruby 时可用 WSL：
 
 ```bash
-wsl -d Ubuntu-20.04 -- bash -lc 'cd /mnt/c/<路径> && ruby tools/validate-posts.rb'
+wsl -d <发行版名> -- bash -lc 'cd /mnt/c/<路径> && ruby tools/validate-posts.rb'
 ```
 
 注意：PowerShell 里内联 `$?` 会被吞掉，要拿退出码请写成脚本文件再执行。

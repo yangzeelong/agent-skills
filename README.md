@@ -7,6 +7,7 @@
 | Skill | 用途 |
 | --- | --- |
 | [multi-agent-software-development](./multi-agent-software-development/) | 多 Agent 软件工程协作：需求、设计、开发、测试、评审、文档维护与交付 |
+| [my-blog-content](./my-blog-content/) | Jekyll 博客内容操作：文章增删改查、front matter 规范、分类白名单、格式校验与发布确认 |
 
 ## 使用
 

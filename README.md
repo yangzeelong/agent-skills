@@ -1,6 +1,6 @@
 # Agent Skills
 
-通用 Agent Skills 集合仓库，用于跨项目复用可移植的 Agent 工作规范。
+Agent Skills 集合仓库，收纳跨项目复用的通用规范，以及面向特定项目的专用规范。
 
 ## Skills
 

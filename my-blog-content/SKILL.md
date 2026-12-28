@@ -33,7 +33,7 @@ description: Use when creating, reading, updating, or deleting posts in the yang
 | 校验脚本 | `tools/validate-posts.rb` |
 | 校验 workflow | `.github/workflows/validate-posts.yml` |
 | 部署 workflow | `.github/workflows/pages.yml` |
-| 内容管理 UI | Decap CMS（`/admin/`），给人用，agent 不用 |
+| 内容管理 UI | Decap CMS（`/admin/`）；agent 默认走文件/git，如需通过 CMS 操作，遵循 `AGENTS.md` §4.2 |
 
 本地 clone 路径因机器而异，不写死。agent 应在博客仓库根目录操作；若当前工作目录不是仓库根目录，先向用户确认路径。
 
@@ -142,13 +142,18 @@ Windows 未安装 Ruby 时可用 WSL：
 wsl -d <发行版名> -- bash -lc 'cd /mnt/c/<路径> && ruby tools/validate-posts.rb'
 ```
 
-注意：PowerShell 里内联 `$?` 会被吞掉，要拿退出码请写成脚本文件再执行。
+注意：PowerShell 里 `$?` 只表示上一条命令成功/失败，取原生程序退出码用 `$LASTEXITCODE`。
 
-### 报错对照
+### 常见报错
+
+下表不是全集，以脚本实际输出为准。
 
 | 报错 | 修法 |
 |---|---|
 | 文件名应为 YYYY-MM-DD-slug.md | 改成小写英文短横线 |
+| 缺少 front matter，文件必须以 --- 开头 | 在文件第一行补 `---` |
+| front matter 未闭合，缺少结束的 --- | 在 front matter 末尾补 `---` |
+| front matter 不是键值映射 | front matter 必须是 `key: value` 形式 |
 | 缺少必填字段 title | 补上 |
 | layout 必须是 post | 改成 post |
 | date 格式应为 … | 补全时间和 +0800 时区 |
@@ -170,17 +175,19 @@ wsl -d <发行版名> -- bash -lc 'cd /mnt/c/<路径> && ruby tools/validate-pos
 ## 发布与确认
 
 ```
-改文件 → 校验 → commit + push → Validate posts → Pages 部署 → 确认
+改文件 → 校验 → commit + push → 开 PR → Validate posts → 合并到 main → Pages 部署 → 确认
 ```
 
 确认命令：
 
 ```bash
-gh run list --workflow validate-posts.yml --limit 1
-gh run list --workflow pages.yml --limit 1
+gh run list --workflow validate-posts.yml --branch main --limit 1
+gh run list --workflow pages.yml --branch main --limit 1
 ```
 
 **两个都 success 才能说「已上线」。** 只 push 成功不等于部署成功。
+
+部署确认规则以博客仓库 `HARNESS.md` 第 7 节为准，本节是摘要。
 
 ## 禁止事项
 
@@ -196,10 +203,10 @@ gh run list --workflow pages.yml --limit 1
 
 换一个 Jekyll 博客时，按以下顺序改：
 
-1. **实例配置表**：替换仓库、站点、本地路径、内容目录。
+1. **实例配置表**：替换仓库、站点、内容目录。本地 clone 路径由使用者自行确认。
 2. **分类白名单**：读目标仓库的 `_data/topics.yml`（或等价文件），替换表格内容。若目标博客没有分类白名单，删掉这条校验规则。
 3. **front matter 字段**：读目标仓库的 `admin/config.yml` 或现有文章，确认字段名和必填性。不同博客可能用 `category` 而非 `categories`，或用 `permalink` 自定义 URL。
-4. **校验脚本**：把 `tools/validate-posts.rb` 复制过去，改 `POSTS_DIR`、`TOPICS_FILE`、`FILENAME_RE`、`DATE_RE` 四个常量，以及 `REQUIRED`（必填字段列表）和 layout 校验里的 `"post"` 字面量。脚本只用 Ruby 标准库，无需装 gem。
+4. **校验脚本**：把 `tools/validate-posts.rb` 复制过去，改 `POSTS_DIR`、`TOPICS_FILE`、`FILENAME_RE`、`DATE_RE` 四个常量，以及 `REQUIRED`（必填字段列表）、layout 校验里的 `"post"` 字面量，和分类字段名（脚本读 `fm["categories"]`，目标博客若用 `category` 需同步改）。脚本只用 Ruby 标准库，无需装 gem。
 5. **校验 workflow**：复制 `.github/workflows/validate-posts.yml`，确认 `paths` 过滤和 Ruby 版本。
 6. **删除策略**：确认目标博客是否支持 `published: false`。Jekyll 原生支持；其他生成器需核实。
 

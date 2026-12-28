@@ -27,6 +27,7 @@
 | 文件 | 作用 |
 |---|---|
 | `AGENTS.md` 第 4 节 | agent 协作约定 |
+| `HARNESS.md` 第 7 节 | 部署确认规则；`SKILL.md` 的「发布与确认」是其摘要 |
 | `tools/validate-posts.rb` | 本地与 CI 共用的校验脚本 |
 | `.github/workflows/validate-posts.yml` | PR 阶段强制校验 |
 | `_data/topics.yml` | 分类白名单 |
